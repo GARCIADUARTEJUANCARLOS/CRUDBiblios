@@ -11,6 +11,10 @@ public class Prestamo {
     private LocalDate fechaLimite;
     private LocalDate fechaDevolucion;
     private String estado;
+    private String nombreUsuario;
+    private String matricula;
+    private String tituloLibro;
+    private String autorLibro;
 
     public Prestamo(int idPrestamo, int idUsuario, int idLibro,
                     LocalDate fechaPrestamo, LocalDate fechaLimite,
@@ -79,5 +83,29 @@ public class Prestamo {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+    public String getNombreUsuario() {
+        return nombreUsuario;
+    }
+    public void setNombreUsuario(String nombreUsuario) {
+        this.nombreUsuario = nombreUsuario;
+    }
+    public String getMatricula() {
+        return matricula;
+    }
+    public void setMatricula(String matricula) {
+        this.matricula = matricula;
+    }
+    public String getTituloLibro() {
+        return tituloLibro;
+    }
+    public void setTituloLibro(String tituloLibro) {
+        this.tituloLibro = tituloLibro;
+    }
+    public String getAutorLibro() {
+        return autorLibro;
+    }
+    public void setAutorLibro(String autorLibro) {
+        this.autorLibro = autorLibro;
     }
 }

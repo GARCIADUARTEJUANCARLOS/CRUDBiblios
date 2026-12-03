@@ -208,13 +208,51 @@ public class ManejadorBibliotecaDB {
                 );
                 lista.add(prestamo);
             }
-
         } catch (SQLException e) {
             System.out.println("Error al consultar préstamos: " + e.getMessage());
         }
         return lista;
     }
 
+    // Consultar historial de préstamos de una persona
+    public static ArrayList<Prestamo> listarHistorialPorUsuario(int idUsuario) {
+        ArrayList<Prestamo> lista = new ArrayList<>();
+        String sql = "SELECT p.*, u.nombre, u.matricula, " +
+                "l.titulo, l.autor " +
+                "FROM prestamos p " +
+                "INNER JOIN usuarios u ON p.id_usuario = u.id_usuario " +
+                "INNER JOIN libros l ON p.id_libro = l.id_libro " +
+                "WHERE p.id_usuario = ? " +
+                "ORDER BY p.fecha_prestamo DESC";
+        try (Connection conexion = conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Date fechaDevolucion = rs.getDate("fecha_devolucion");
+                    Prestamo prestamo = new Prestamo(
+                            rs.getInt("id_prestamo"),
+                            rs.getInt("id_usuario"),
+                            rs.getInt("id_libro"),
+                            rs.getDate("fecha_prestamo").toLocalDate(),
+                            rs.getDate("fecha_limite").toLocalDate(),
+                            fechaDevolucion == null
+                                    ? null
+                                    : fechaDevolucion.toLocalDate(),
+                            rs.getString("estado")
+                    );
+                    prestamo.setNombreUsuario(rs.getString("nombre"));
+                    prestamo.setMatricula(rs.getString("matricula"));
+                    prestamo.setTituloLibro(rs.getString("titulo"));
+                    prestamo.setAutorLibro(rs.getString("autor"));
+                    lista.add(prestamo);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al consultar historial: " + e.getMessage());
+        }
+        return lista;
+    }
 
     // Registrar un préstamo
     public static boolean registrarPrestamo(
@@ -325,6 +363,25 @@ public class ManejadorBibliotecaDB {
             }
         } catch (SQLException e) {
             System.out.println("Error al registrar devolución: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static boolean renovarPrestamo(int idPrestamo) {
+        String sql = "UPDATE prestamos " +
+                "SET fecha_limite = DATE_ADD(fecha_limite, INTERVAL 7 DAY), " +
+                "renovado = TRUE " +
+                "WHERE id_prestamo = ? " +
+                "AND estado = 'Activo' " +
+                "AND renovado = FALSE";
+
+        try (Connection conexion = conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setInt(1, idPrestamo);
+            int filasActualizadas = ps.executeUpdate();
+            return filasActualizadas > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al renovar préstamo: " + e.getMessage());
             return false;
         }
     }

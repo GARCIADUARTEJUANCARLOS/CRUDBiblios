@@ -77,12 +77,31 @@ public class BibliotecaController {
     @FXML
     private DatePicker dpFechaLimite;
 
+    // TABLA DE HISTORIAL
+    @FXML
+    private TableView<Prestamo> tablaHistorial;
+    @FXML
+    private TableColumn<Prestamo, String> colHistorialLibro;
+    @FXML
+    private TableColumn<Prestamo, String> colHistorialAutor;
+    @FXML
+    private TableColumn<Prestamo, LocalDate> colHistorialFechaPrestamo;
+    @FXML
+    private TableColumn<Prestamo, LocalDate> colHistorialFechaLimite;
+    @FXML
+    private TableColumn<Prestamo, LocalDate> colHistorialFechaDevolucion;
+    @FXML
+    private TableColumn<Prestamo, String> colHistorialEstado;
+    @FXML
+    private TextField txtBuscarHistorial;
+
     // INICIALIZACION
     @FXML
     public void initialize() {
         configurarTablaLibros();
         configurarTablaUsuarios();
         configurarTablaPrestamos();
+        configurarTablaHistorial();
         cmbRol.setItems(FXCollections.observableArrayList("Estudiante", "Bibliotecario", "Administrador"));
         cmbRol.setValue("Estudiante");
         dpFechaLimite.setValue(LocalDate.now().plusDays(7));
@@ -183,13 +202,9 @@ public class BibliotecaController {
     // USUARIOS
     private void configurarTablaUsuarios() {
         colIdUsuario.setCellValueFactory(new PropertyValueFactory<>("idUsuario"));
-
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-
         colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
-
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
-
         colRol.setCellValueFactory(new PropertyValueFactory<>("rol"));
     }
 
@@ -305,8 +320,53 @@ public class BibliotecaController {
         }
     }
 
-    // MENSAJES
+    @FXML
+    private void renovarPrestamo() {
+        Prestamo prestamo = tablaPrestamos.getSelectionModel().getSelectedItem();
+        if (prestamo == null) {
+            mostrarMensaje("Selecciona un préstamo de la tabla.");
+            return;
+        }
+        boolean resultado = ManejadorBibliotecaDB.renovarPrestamo(prestamo.getIdPrestamo());
+        if (resultado) {
+            mostrarMensaje("Préstamo renovado correctamente. Se agregaron 7 días a la fecha límite.");
+            cargarPrestamos();
+        } else {
+            mostrarMensaje("No se pudo renovar. El préstamo puede estar devuelto o ya haber sido renovado.");
+        }
+    }
 
+    // HISTORIAL
+    private void configurarTablaHistorial() {
+        colHistorialLibro.setCellValueFactory(new PropertyValueFactory<>("tituloLibro"));
+        colHistorialAutor.setCellValueFactory(new PropertyValueFactory<>("autorLibro"));
+        colHistorialFechaPrestamo.setCellValueFactory(new PropertyValueFactory<>("fechaPrestamo"));
+        colHistorialFechaLimite.setCellValueFactory(new PropertyValueFactory<>("fechaLimite"));
+        colHistorialFechaDevolucion.setCellValueFactory(new PropertyValueFactory<>("fechaDevolucion"));
+        colHistorialEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+    }
+    @FXML
+    private void buscarHistorial() {
+        String matricula = txtBuscarHistorial.getText().trim();
+        if (matricula.isBlank()) {
+            mostrarMensaje("Ingresa la matrícula del usuario.");
+            return;
+        }
+        Usuario usuarioEncontrado = null;
+        for (Usuario usuario : ManejadorBibliotecaDB.listarUsuarios()) {
+            if (usuario.getMatricula() != null && usuario.getMatricula().equalsIgnoreCase(matricula)) {
+                usuarioEncontrado = usuario;
+                break;
+            }
+        }
+        if (usuarioEncontrado == null) {
+            mostrarMensaje("No se encontró ningún usuario con esa matrícula.");
+            return;
+        }
+        tablaHistorial.setItems(FXCollections.observableArrayList(ManejadorBibliotecaDB.listarHistorialPorUsuario(usuarioEncontrado.getIdUsuario())));
+    }
+
+    // MENSAJES
     private void mostrarMensaje(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle("CRUDBiblio");

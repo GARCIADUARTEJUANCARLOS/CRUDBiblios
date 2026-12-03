@@ -73,6 +73,7 @@
                     <DatePicker fx:id="dpFechaLimite" maxWidth="Infinity"/>
                     <Button text="Registrar préstamo" onAction="#registrarPrestamo"/>
                     <Button text="Registrar devolución" onAction="#registrarDevolucion"/>
+                    <Button text="Renovar préstamo" onAction="#renovarPrestamo"/>
                     <TableView fx:id="tablaPrestamos" VBox.vgrow="ALWAYS">
                         <columns>
                             <TableColumn fx:id="colIdPrestamo" text="ID" prefWidth="60"/>
@@ -81,6 +82,31 @@
                             <TableColumn fx:id="colFechaPrestamo" text="Fecha préstamo" prefWidth="150"/>
                             <TableColumn fx:id="colFechaLimite" text="Fecha límite" prefWidth="150"/>
                             <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- HISTORIAL -->
+            <Tab text="Historial">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <Label text="Historial de préstamos por usuario" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #243B65;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="txtBuscarHistorial"
+                                   promptText="Ingresa la matrícula del usuario"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnBuscarHistorial"
+                                text="Buscar historial"
+                                onAction="#buscarHistorial"/>
+                    </HBox>
+                    <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colHistorialLibro" text="Libro" prefWidth="180"/>
+                            <TableColumn fx:id="colHistorialAutor" text="Autor" prefWidth="150"/>
+                            <TableColumn fx:id="colHistorialFechaPrestamo" text="Fecha préstamo" prefWidth="130"/>
+                            <TableColumn fx:id="colHistorialFechaLimite" text="Fecha límite" prefWidth="130"/>
+                            <TableColumn fx:id="colHistorialFechaDevolucion" text="Fecha devolución" prefWidth="140"/>
+                            <TableColumn fx:id="colHistorialEstado" text="Estado" prefWidth="100"/>
                         </columns>
                     </TableView>
                 </VBox>
