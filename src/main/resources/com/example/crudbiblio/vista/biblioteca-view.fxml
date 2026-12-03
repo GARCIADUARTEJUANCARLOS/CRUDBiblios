@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.crudbiblio.controlador.BibliotecaController" prefWidth="1100" prefHeight="750" style="-fx-background-color: #F1F3F8;">
+    <top>
+        <VBox spacing="5" style="-fx-background-color: #243B65; -fx-padding: 22;">
+            <Label text="CRUDBiblio" style="-fx-font-size: 27px;-fx-font-weight: bold;-fx-text-fill: white;"/>
+            <Label text="Sistema de gestión de biblioteca" style="-fx-font-size: 13px;-fx-text-fill: #DCE6F5;"/>
+        </VBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 15;">
+
+            <!-- LIBROS -->
+            <Tab text="Libros">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <Label text="Administración de libros" style="-fx-font-size: 21px;-fx-font-weight: bold;-fx-text-fill: #243B65;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="txtTitulo" promptText="Título" HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="txtAutor" promptText="Autor" HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="txtCategoria" promptText="Categoría" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="10">
+                        <Button text="Registrar" onAction="#insertarLibro"/>
+                        <Button text="Actualizar" onAction="#actualizarLibro"/>
+                        <Button text="Eliminar" onAction="#eliminarLibro"/>
+                    </HBox>
+                    <TableView fx:id="tablaLibros" onMouseClicked="#seleccionarLibro" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colIdLibro" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colTitulo" text="Título" prefWidth="220"/>
+                            <TableColumn fx:id="colAutor" text="Autor" prefWidth="180"/>
+                            <TableColumn fx:id="colCategoria"
+                                         text="Categoría"
+                                         prefWidth="150"/>
+                            <TableColumn fx:id="colDisponible" text="Disponible" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- USUARIOS -->
+            <Tab text="Usuarios">
+                <VBox spacing="15"
+                      style="-fx-padding: 20;">
+                    <Label text="Administración de usuarios" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #243B65;"/>
+                    <TextField fx:id="txtNombre" promptText="Nombre completo"/>
+                    <TextField fx:id="txtMatricula" promptText="Matrícula"/>
+                    <TextField fx:id="txtCorreoUsuario" promptText="Correo electrónico"/>
+                    <PasswordField fx:id="txtContrasenaUsuario" promptText="Contraseña"/>
+                    <ComboBox fx:id="cmbRol" promptText="Seleccionar rol" maxWidth="Infinity"/>
+                    <Button text="Registrar usuario" onAction="#insertarUsuario"/>
+                    <TableView fx:id="tablaUsuarios" onMouseClicked="#seleccionarUsuario" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colIdUsuario" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
+                            <TableColumn fx:id="colMatricula" text="Matrícula" prefWidth="120"/>
+                            <TableColumn fx:id="colCorreo" text="Correo" prefWidth="220"/>
+                            <TableColumn fx:id="colRol" text="Rol" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- PRESTAMOS -->
+            <Tab text="Préstamos">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <Label text="Administración de préstamos" style="-fx-font-size: 21px; -fx-font-weight: bold;-fx-text-fill: #243B65;"/>
+                    <TextField fx:id="txtIdUsuarioPrestamo" promptText="ID del usuario"/>
+                    <TextField fx:id="txtIdLibroPrestamo" promptText="ID del libro"/>
+                    <Label text="Fecha límite de devolución"/>
+                    <DatePicker fx:id="dpFechaLimite" maxWidth="Infinity"/>
+                    <Button text="Registrar préstamo" onAction="#registrarPrestamo"/>
+                    <Button text="Registrar devolución" onAction="#registrarDevolucion"/>
+                    <TableView fx:id="tablaPrestamos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colIdPrestamo" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colPrestamoUsuario" text="ID Usuario" prefWidth="100"/>
+                            <TableColumn fx:id="colPrestamoLibro" text="ID Libro" prefWidth="100"/>
+                            <TableColumn fx:id="colFechaPrestamo" text="Fecha préstamo" prefWidth="150"/>
+                            <TableColumn fx:id="colFechaLimite" text="Fecha límite" prefWidth="150"/>
+                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
