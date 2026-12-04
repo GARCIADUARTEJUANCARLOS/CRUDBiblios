@@ -83,7 +83,8 @@ public class ManejadorBibliotecaDB {
             ps.setString(2, libro.getAutor());
             ps.setString(3, libro.getCategoria());
             ps.setBoolean(4, libro.isDisponible());
-            ps.setInt(5, libro.getIdLibro());return ps.executeUpdate() > 0;
+            ps.setInt(5, libro.getIdLibro());
+            return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Error al actualizar libro: " + e.getMessage());
             return false;

@@ -275,9 +275,7 @@ public class BibliotecaController {
     private void registrarPrestamo() {
         try {
             int idUsuario = Integer.parseInt(txtIdUsuarioPrestamo.getText());
-            System.out.println("ID Usuario enviado: " + idUsuario);
             int idLibro = Integer.parseInt(txtIdLibroPrestamo.getText());
-            System.out.println("ID Libro enviado: " + idLibro);
             if (dpFechaLimite.getValue() == null) {
                 mostrarMensaje("Selecciona la fecha límite.");
                 return;

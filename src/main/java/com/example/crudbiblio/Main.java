@@ -6,14 +6,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.net.URL;
 
-//Correo: admin@crudbiblio.com
-//Contraseña: admin123
-//Correo del estudiante: juan.gad@prueba.com
-//Contraseña: usuario123
-//Correo del bibliotecario: Carlos.D@prueba.com
-//Contraseña: biblio123
-
-
 public class Main extends Application {
 
     @Override
